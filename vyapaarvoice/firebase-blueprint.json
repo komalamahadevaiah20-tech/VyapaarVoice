@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Shop profile and voice assistant preferences for a VyapaarVoice retailer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the shop owner." },
+        "shopName": { "type": "string", "description": "Display name of the retail shop." },
+        "preferredLanguage": { "type": "string", "enum": ["en-IN", "hi-IN", "kn-IN"], "description": "Default speech recognition and TTS locale." },
+        "ttsEnabled": { "type": "boolean", "description": "Whether spoken voice responses are enabled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "shopName", "preferredLanguage", "ttsEnabled", "createdAt", "updatedAt"]
+    },
+    "TransactionRecord": {
+      "title": "TransactionRecord",
+      "description": "A confirmed sale, expense, customer credit addition, or credit payment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the shop owner." },
+        "type": { "type": "string", "enum": ["SALE", "EXPENSE", "CREDIT_ADDED", "CREDIT_PAYMENT"], "description": "Category of the financial transaction." },
+        "partyOrProduct": { "type": "string", "description": "Product name, expense item, or customer name." },
+        "customerName": { "type": "string", "description": "Optional associated customer name." },
+        "quantity": { "type": "integer", "description": "Quantity sold or involved where relevant." },
+        "unit": { "type": "string", "description": "Optional unit such as packets, kg, or pcs." },
+        "amount": { "type": "number", "description": "Transaction amount in INR." },
+        "description": { "type": "string", "description": "Human-readable description or recognized voice note." },
+        "languageCode": { "type": "string", "enum": ["en-IN", "hi-IN", "kn-IN"], "description": "Language used when recording the transaction." },
+        "sampleData": { "type": "boolean", "description": "True if this record is clearly marked demonstration data." },
+        "timestampMillis": { "type": "integer", "description": "Client event epoch millis for day-level filtering and chronological ordering." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "type", "partyOrProduct", "quantity", "amount", "description", "languageCode", "sampleData", "timestampMillis", "createdAt", "updatedAt"]
+    },
+    "InventoryProduct": {
+      "title": "InventoryProduct",
+      "description": "A grocery/retail inventory SKU with stock threshold and selling price.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the shop owner." },
+        "name": { "type": "string", "description": "Product name." },
+        "quantity": { "type": "integer", "description": "Current stock quantity." },
+        "minStockLevel": { "type": "integer", "description": "Threshold below or at which low-stock alert triggers." },
+        "sellingPrice": { "type": "number", "description": "Unit selling price in INR." },
+        "unit": { "type": "string", "description": "Unit label such as packets, kg, liters, pcs." },
+        "sampleData": { "type": "boolean", "description": "True if this product is demonstration data." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "name", "quantity", "minStockLevel", "sellingPrice", "unit", "sampleData", "createdAt", "updatedAt"]
+    },
+    "CustomerCredit": {
+      "title": "CustomerCredit",
+      "description": "A customer account tracking outstanding udhaar/credit balance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the shop owner." },
+        "name": { "type": "string", "description": "Customer name." },
+        "phone": { "type": "string", "description": "Optional phone number." },
+        "pendingBalance": { "type": "number", "description": "Current pending balance owed by the customer in INR." },
+        "sampleData": { "type": "boolean", "description": "True if this customer record is demonstration data." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "name", "pendingBalance", "sampleData", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Shop profile and voice settings owned by the authenticated user."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/TransactionRecord" },
+      "description": "Sales, expenses, and customer credit ledger entries for the shop."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/InventoryProduct" },
+      "description": "Inventory items and low-stock alert thresholds for the shop."
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/CustomerCredit" },
+      "description": "Customer credit/udhaar balances for the shop."
+    }
+  }
+}

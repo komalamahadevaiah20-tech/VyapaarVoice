@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">VyapaarVoice</string>
+    <string name="tagline_bharat">Smart Business Assistant for Bharat</string>
+    <string name="voice_welcome_message">Namaste! Welcome to VyapaarVoice. How can I help you manage your business today?</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="mic_permission_needed">Microphone permission is required for voice commands. You can also type commands below.</string>
+    <string name="speech_unavailable">Speech recognition service is unavailable on this device. Please use text command input below.</string>
+</resources>
